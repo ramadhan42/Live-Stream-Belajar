@@ -1,1 +1,99 @@
-# Belajar Membuat Live Stream Background Dengan Bantuan Ai Claude
+# Belajar Membuat Live Stream Background Dengan Bantuan AI Claude
+
+Background animasi untuk **TikTok Live / Shopee Live** (portrait 9:16, 1080 × 1920) bertema parfum **Evomi — Every Version of Me**. Seluruh animasi dibuat hanya dengan **HTML, CSS, dan JavaScript murni** — tanpa framework, tanpa library, tanpa proses build.
+
+Proyek ini adalah hasil belajar membuat background live stream dengan bantuan [Claude](https://claude.com/claude-code).
+
+<p align="center">
+  <img src="evomi-live-background.png" alt="Preview Evomi Live Background" width="320">
+</p>
+
+<p align="center">
+  <a href="evomi-live-background.mp4">▶️ Lihat versi video (MP4)</a>
+</p>
+
+## ✨ Fitur
+
+- **Seamless loop 30 detik** — semua durasi animasi adalah pembagi 30 detik, jadi putarannya menyambung mulus tanpa "loncat".
+- **Sorotan bergantian** — tiap varian parfum disorot selama 7,5 detik: membesar, muncul cincin cahaya, maskot melompat, dan balon teks keluar.
+- **Latar berlapis** — sinar berputar, awan dua lapis (efek parallax), partikel bentuk yang naik, kilau berkedip, dan ombak warna di bagian bawah.
+- **Pita berjalan (marquee)** berisi nama varian dan tagline.
+- **Skala otomatis** — panggung 1080 × 1920 menyesuaikan ukuran layar atau jendela apa pun.
+- **Ringan** — satu file HTML, semua bentuk digambar dengan SVG yang dibuat lewat JavaScript.
+
+## 🧴 Varian yang ditampilkan
+
+| Varian | Bentuk | Warna | Balon teks |
+| --- | --- | --- | --- |
+| Purpose Prestige | Bintang | Biru | Buat kamu yang **optimis** |
+| Peaceful Calm | Lingkaran | Hijau | Buat kamu yang **tenang** |
+| Rebel Brave | Segitiga | Merah | Buat kamu yang **berani** |
+| Sweet Shy | Hati | Pink | Buat kamu yang **manis** |
+
+## 🚀 Cara pakai
+
+### 1. Lihat langsung di browser
+
+Unduh atau clone repository ini, lalu buka `evomi-live-background.html` di browser.
+
+```bash
+git clone git@github.com:ramadhan42/Live-Stream-Belajar.git
+```
+
+> Folder `assets` harus tetap berada di sebelah file HTML, karena gambar dan font dimuat dari sana.
+
+### 2. Sebagai Browser Source (OBS / TikTok Live Studio)
+
+1. Tambahkan source baru bertipe **Browser**.
+2. Centang **Local file**, lalu pilih `evomi-live-background.html`.
+3. Isi ukuran: **Width `1080`**, **Height `1920`**.
+4. Taruh source ini di lapisan paling bawah, di belakang kamera dan elemen lain.
+
+### 3. Sebagai video
+
+Kalau aplikasi live kamu tidak mendukung Browser Source, pakai `evomi-live-background.mp4` sebagai Media Source dan aktifkan opsi **Loop**.
+
+### Opsi tampilan
+
+| URL | Hasil |
+| --- | --- |
+| `evomi-live-background.html` | **contain** (default) — seluruh panggung terlihat, sisi kosong diisi warna biru |
+| `evomi-live-background.html?fit=cover` | **cover** — memenuhi layar, bagian tepi terpotong |
+
+## 📁 Struktur folder
+
+```
+.
+├── evomi-live-background.html   # Background animasi (file utama)
+├── evomi-live-background.mp4    # Versi video
+├── evomi-live-background.png    # Gambar preview
+└── assets/
+    ├── bottle-*.png             # Botol parfum tiap varian
+    ├── mascot-*.png             # Maskot tiap varian
+    ├── logo-*.png               # Logo Evomi
+    └── fonts/                   # Font 8-Heavy dan Parkinsans
+```
+
+## 🎨 Cara mengubah
+
+Semua pengaturan ada di `evomi-live-background.html`:
+
+| Yang ingin diubah | Lokasi di file |
+| --- | --- |
+| Nama varian, kata di balon teks, posisi, warna | Array `products` di bagian `<script>` |
+| Palet warna | `:root` di CSS dan objek `C` di JavaScript |
+| Isi pita berjalan | Daftar di bagian `// ---- pita berjalan ----` |
+| Tagline | Elemen `<div class="tagline">` |
+| Gambar botol dan maskot | Ganti file di `assets/` dengan nama yang sama (`bottle-<id>.png`, `mascot-<id>.png`) |
+
+**Menjaga loop tetap mulus:** saat mengubah durasi animasi, pakai angka yang habis membagi 30 detik (misalnya 30, 15, 10, 7,5, 5, 3, 2,5, 1,5). Untuk animasi `alternate`, satu siklus penuh adalah dua kali durasinya.
+
+## 🛠️ Teknologi
+
+- HTML5 + CSS3 (`@keyframes`, `conic-gradient`, `mask-image`, `drop-shadow`)
+- JavaScript murni untuk membuat SVG, awan, partikel, dan ombak
+- Posisi partikel memakai angka acak ber-*seed*, sehingga tampilannya selalu sama setiap kali dibuka
+
+## 📝 Catatan
+
+Logo, botol, maskot, dan nama **Evomi** adalah milik pemilik merek masing-masing. Repository ini dibuat untuk keperluan belajar.
