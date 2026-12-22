@@ -1,4 +1,4 @@
-# Belajar Membuat Live Stream Background Dengan Bantuan AI Claude
+# Evomi Live Stream Background
 
 Background animasi untuk **TikTok Live / Shopee Live** (portrait 9:16, 1080 × 1920) bertema parfum **Evomi — Every Version of Me**. Seluruh animasi dibuat hanya dengan **HTML, CSS, dan JavaScript murni** — tanpa framework, tanpa library, tanpa proses build.
 
