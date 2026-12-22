@@ -22,12 +22,13 @@ Ingin melihat animasinya langsung tanpa mengunduh apa pun? Buka tautan ini di br
 
 | Tautan | Tampilan |
 | --- | --- |
-| [ramadhan42.github.io/Live-Stream-Belajar/](https://ramadhan42.github.io/Live-Stream-Belajar/) | Seluruh panggung terlihat (contain) |
-| [ramadhan42.github.io/Live-Stream-Belajar/?fit=cover](https://ramadhan42.github.io/Live-Stream-Belajar/?fit=cover) | Memenuhi layar (cover) |
+| [ramadhan42.github.io/Live-Stream-Belajar/](https://ramadhan42.github.io/Live-Stream-Belajar/) | Otomatis — di HP memenuhi layar, di komputer 9:16 di tengah |
+| [ramadhan42.github.io/Live-Stream-Belajar/?fit=contain](https://ramadhan42.github.io/Live-Stream-Belajar/?fit=contain) | Selalu 9:16 utuh (contain) |
+| [ramadhan42.github.io/Live-Stream-Belajar/?fit=cover](https://ramadhan42.github.io/Live-Stream-Belajar/?fit=cover) | 9:16 memenuhi layar, tepinya terpotong (cover) |
 
 Tips:
 
-- Di **HP**, buka tautannya dengan posisi layar tegak (portrait) supaya tampil penuh.
+- Di **HP**, buka tautannya dengan posisi layar tegak (portrait). Tampilan otomatis memenuhi layar di berbagai rasio layar (9:16, 18:9, 19.5:9, 20:9, 21:9), tanpa bidang kosong dan tanpa terpotong.
 - Di **komputer**, animasi tampil di tengah layar dengan rasio 9:16.
 - Tautan ini juga bisa langsung dipakai sebagai **URL Browser Source** di OBS / TikTok Live Studio (ukuran 1080 × 1920), tanpa perlu mengunduh file.
 
@@ -39,7 +40,7 @@ Live preview disajikan lewat [GitHub Pages](https://pages.github.com/) dari bran
 - **Sorotan bergantian** — tiap varian parfum disorot selama 7,5 detik: membesar, muncul cincin cahaya, maskot melompat, dan balon teks keluar.
 - **Latar berlapis** — sinar berputar, awan dua lapis (efek parallax), partikel bentuk yang naik, kilau berkedip, dan ombak warna di bagian bawah.
 - **Pita berjalan (marquee)** berisi nama varian dan tagline.
-- **Skala otomatis** — panggung 1080 × 1920 menyesuaikan ukuran layar atau jendela apa pun.
+- **Responsif di HP** — di layar tegak, panggung dibuat sebentuk dengan layar: di HP yang lebih jangkung dari 9:16 isi diberi jarak dan sedikit dibesarkan, di layar yang lebih lebar latarnya ikut melebar. Di ukuran 1080 × 1920 (OBS / TikTok Live Studio) tampilannya tetap sama persis.
 - **Ringan** — satu file HTML, semua bentuk digambar dengan SVG yang dibuat lewat JavaScript.
 
 ## 🧴 Varian yang ditampilkan
@@ -78,8 +79,9 @@ Kalau aplikasi live kamu tidak mendukung Browser Source, pakai `evomi-live-backg
 
 | URL | Hasil |
 | --- | --- |
-| `evomi-live-background.html` | **contain** (default) — seluruh panggung terlihat, sisi kosong diisi warna biru |
-| `evomi-live-background.html?fit=cover` | **cover** — memenuhi layar, bagian tepi terpotong |
+| `evomi-live-background.html` | **otomatis** (default) — di layar tegak (HP/tablet) tata letak menyesuaikan dan memenuhi layar; di layar lain panggung 9:16 tampil utuh di tengah |
+| `evomi-live-background.html?fit=contain` | **contain** — selalu panggung 9:16 utuh, sisi kosong diisi warna biru |
+| `evomi-live-background.html?fit=cover` | **cover** — panggung 9:16 memenuhi layar, bagian tepi terpotong |
 
 ## 📁 Struktur folder
 
@@ -103,6 +105,7 @@ Semua pengaturan ada di `evomi-live-background.html`:
 | Yang ingin diubah | Lokasi di file |
 | --- | --- |
 | Nama varian, kata di balon teks, posisi, warna | Array `products` di bagian `<script>` |
+| Perilaku responsif (batas rasio, besar pembesaran) | Fungsi `fit()` di bagian `// ---- skala + tata letak responsif ----` |
 | Palet warna | `:root` di CSS dan objek `C` di JavaScript |
 | Isi pita berjalan | Daftar di bagian `// ---- pita berjalan ----` |
 | Tagline | Elemen `<div class="tagline">` |

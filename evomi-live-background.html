@@ -2,13 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Evomi — Live Background (9:16)</title>
 <!--
   EVOMI LIVE BACKGROUND — TikTok Live / Shopee Live (portrait 1080 x 1920)
   - Semua animasi berulang mulus tiap 30 detik (seamless loop).
   - Pakai sebagai Browser Source di OBS / TikTok Live Studio: ukuran 1080 x 1920.
-  - Tambah ?fit=cover di akhir URL kalau ingin memenuhi layar (dipotong), default: contain.
+  - Responsif: di layar tegak (HP/tablet) panggung memenuhi layar dan tata letaknya menyesuaikan
+    tinggi layar (9:16, 18:9, 19.5:9, 20:9, 21:9, ...). Di 1080 x 1920 tampilannya tetap sama.
+  - Opsi URL: ?fit=contain = selalu 9:16 utuh, ?fit=cover = 9:16 memenuhi layar (dipotong).
   - Folder "assets" harus tetap berada di sebelah file ini.
 -->
 <style>
@@ -22,36 +24,47 @@
   --green:#58A84A; --red:#E1372F; --pink:#E66DAA;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:#0863B8}
+/* #view = bingkai seukuran layar yang memotong isinya. Tanpa ini, panggung selebar 1080px membuat
+   browser HP melebarkan halaman (zoom-out otomatis) sehingga tampilan membesar dan terpotong. */
+#view{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
+/* Variabel tata letak diisi fit() di bawah:
+   --hs = tinggi panggung / 1920, --ex = tinggi tambahan (px), --mx = lebar tambahan per sisi (px),
+   --cs = skala kelompok produk, --bs = skala logo. Nilai bawaan = panggung 1080 x 1920. */
 #stage{
-  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
-  transform-origin:center center;
+  --hs:1;--ex:0px;--mx:0px;--cs:1;--bs:1;
+  position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;
+  transform-origin:0 0;
   background:linear-gradient(180deg,#0556AC 0%,#0A6FC6 26%,#2B93E4 60%,#86CDF8 100%);
   font-family:"Parkinsans",system-ui,sans-serif;color:#fff;
 }
 #stage *{position:absolute}
+#col{left:var(--mx);top:0;width:1080px;height:100%}   /* kolom isi 1080px, selalu di tengah */
 svg{display:block;overflow:visible}
 
 /* ---------- langit: sinar, bentuk besar, cahaya tengah ---------- */
 .rays{
-  left:540px;top:900px;width:2700px;height:2700px;margin:-1350px 0 0 -1350px;border-radius:50%;
+  left:540px;top:calc(900px*var(--hs));width:calc(2700px*var(--hs));height:calc(2700px*var(--hs));
+  margin:calc(-1350px*var(--hs)) 0 0 calc(-1350px*var(--hs));border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.075) 0 15deg,rgba(255,255,255,0) 15deg 30deg);
   -webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
           mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
   animation:spin30 30s linear infinite;
 }
 @keyframes spin30{to{transform:rotate(30deg)}}
-.glow{left:540px;top:900px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+.glow{left:540px;top:calc(900px*var(--hs));width:calc(1500px*var(--hs));height:calc(1500px*var(--hs));
+  margin:calc(-750px*var(--hs)) 0 0 calc(-750px*var(--hs));border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.30) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 66%);
   animation:breathe 5s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(.94);opacity:.8}to{transform:scale(1.06);opacity:1}}
 
 .bgshape{opacity:.085}
 .bgshape svg{width:100%;height:100%}
-.bg-heart{left:-170px;top:-90px;width:560px;height:560px;animation:sway 7.5s ease-in-out infinite alternate}
-.bg-star{left:690px;top:300px;width:600px;height:600px;animation:spin45 30s linear infinite}
-.bg-circle{left:-250px;top:930px;width:560px;height:560px;animation:pulse 5s ease-in-out infinite alternate}
-.bg-tri{left:640px;top:1120px;width:640px;height:640px;animation:spin120 30s linear infinite}
+.bg-heart{left:calc(-170px - var(--mx)*.5);top:calc(-90px*var(--hs));width:560px;height:560px;animation:sway 7.5s ease-in-out infinite alternate}
+.bg-star{left:calc(690px + var(--mx)*.5);top:calc(300px*var(--hs));width:600px;height:600px;animation:spin45 30s linear infinite}
+.bg-circle{left:calc(-250px - var(--mx)*.5);top:calc(930px*var(--hs));width:560px;height:560px;animation:pulse 5s ease-in-out infinite alternate}
+.bg-tri{left:calc(640px + var(--mx)*.5);top:calc(1120px*var(--hs));width:640px;height:640px;animation:spin120 30s linear infinite}
 @keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(-8deg)}}
 @keyframes spin45{to{transform:rotate(45deg)}}
 @keyframes spin120{to{transform:rotate(120deg)}}
@@ -59,7 +72,7 @@ svg{display:block;overflow:visible}
 @keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
 
 /* ---------- awan ---------- */
-.clouds{left:0;top:0;height:1920px;will-change:transform}
+.clouds{left:0;top:0;height:100%;will-change:transform}
 .clouds .cloud{fill:#fff}
 .clouds.far{opacity:.34;animation:driftFar 30s linear infinite}
 .clouds.near{opacity:.9;animation:driftNear 30s linear infinite}
@@ -67,24 +80,26 @@ svg{display:block;overflow:visible}
 @keyframes driftNear{from{transform:translateX(-1080px)}to{transform:translateX(0)}}
 
 /* ---------- partikel naik ---------- */
-.particle{left:0;top:1560px;width:0;height:0;animation:rise linear infinite}
+.particle{left:0;top:calc(1560px + var(--ex));width:0;height:0;animation:rise linear infinite}
 .particle i{display:block;animation:wobble ease-in-out infinite alternate}
 .particle svg{width:100%;height:100%}
 @keyframes rise{
   0%{transform:translateY(0);opacity:0}
   8%{opacity:.95}
   70%{opacity:.95}
-  100%{transform:translateY(-990px);opacity:0}
+  100%{transform:translateY(calc(-990px - var(--ex)*.8));opacity:0}
 }
 @keyframes wobble{from{transform:translateX(-26px) rotate(-22deg)}to{transform:translateX(26px) rotate(22deg)}}
 
 /* ---------- logo ---------- */
-.brand{left:290px;top:226px;width:500px;height:169px;animation:floaty 3s ease-in-out infinite alternate}
+.brand{left:calc(540px - 250px*var(--bs));top:calc(226px + var(--ex)*.14);width:calc(500px*var(--bs));height:calc(169px*var(--bs));
+  animation:floaty 3s ease-in-out infinite alternate}
 .brand .word{left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 8px 0 rgba(4,60,128,.42))}
 .brand .star{left:89.446%;top:-.4%;width:10.537%;aspect-ratio:1;filter:drop-shadow(0 6px 0 rgba(4,60,128,.42));
   animation:spin360 15s linear infinite}
 @keyframes floaty{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
-.tagline{left:0;top:425px;width:1080px;text-align:center;font-weight:600;font-size:40px;letter-spacing:.2px;
+.tagline{left:0;top:calc(226px + var(--ex)*.14 + 199px*var(--bs));width:1080px;text-align:center;font-weight:600;
+  font-size:calc(40px*var(--bs));letter-spacing:.2px;
   text-shadow:0 4px 0 rgba(4,60,128,.35)}
 
 /* ---------- kilau ---------- */
@@ -93,7 +108,7 @@ svg{display:block;overflow:visible}
 @keyframes twinkle{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(90deg)}}
 
 /* ---------- kelompok produk ---------- */
-.cluster{width:0;height:0}
+.cluster{width:0;height:0;transform:scale(var(--cs))}
 .bob{width:0;height:0;animation:bob 3s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-11px)}to{transform:translateY(11px)}}
 .spot{width:0;height:0;animation:spot 30s ease-in-out infinite}
@@ -160,7 +175,8 @@ svg{display:block;overflow:visible}
 }
 
 /* ---------- pita berjalan ---------- */
-.ribbon{left:-60px;top:1462px;width:1200px;height:68px;background:var(--blue-deep);transform:rotate(-3deg);
+.ribbon{left:calc(-60px - var(--mx));top:calc(1462px + var(--ex));width:calc(1200px + var(--mx)*2);height:68px;
+  background:var(--blue-deep);transform:rotate(-3deg);
   box-shadow:0 10px 0 rgba(4,40,95,.25);overflow:hidden;
   border-top:4px solid rgba(255,255,255,.9);border-bottom:4px solid rgba(255,255,255,.9)}
 .track{left:0;top:0;height:60px;display:flex;align-items:center;white-space:nowrap;will-change:transform;
@@ -171,17 +187,17 @@ svg{display:block;overflow:visible}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- ombak warna ---------- */
-.wave{left:0;will-change:transform}
-.w1{top:1548px;animation:waveL540 30s linear infinite}
-.w2{top:1622px;animation:waveR360 15s linear infinite}
-.w3{top:1702px;animation:waveL540 15s linear infinite}
-.w4{top:1786px;animation:waveR360 10s linear infinite}
+.wave{will-change:transform}
+.w1{top:calc(1548px + var(--ex));animation:waveL540 30s linear infinite}
+.w2{top:calc(1622px + var(--ex));animation:waveR360 15s linear infinite}
+.w3{top:calc(1702px + var(--ex));animation:waveL540 15s linear infinite}
+.w4{top:calc(1786px + var(--ex));animation:waveR360 10s linear infinite}
 @keyframes waveL540{from{transform:translateX(0)}to{transform:translateX(-540px)}}
 @keyframes waveR360{from{transform:translateX(-360px)}to{transform:translateX(0)}}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="view"><div id="stage"><div id="col">
   <div class="rays"></div>
   <div class="bgshape bg-heart" data-shape="heart"></div>
   <div class="bgshape bg-star" data-shape="star"></div>
@@ -204,7 +220,7 @@ svg{display:block;overflow:visible}
   <div class="tagline">Every Version of Me</div>
 
   <div id="sparkles"></div>
-</div>
+</div></div></div>
 
 <script>
 (function () {
@@ -240,19 +256,19 @@ svg{display:block;overflow:visible}
 
   // ---- awan ----
   function cloud(x, y, w) {
-    return '<svg class="cloud" viewBox="0 0 200 100" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + (w / 2) + 'px">' +
+    return '<svg class="cloud" viewBox="0 0 200 100" style="left:' + x + 'px;top:calc(' + y + 'px*var(--hs));width:' + w + 'px;height:' + (w / 2) + 'px">' +
       '<circle cx="52" cy="66" r="30"/><circle cx="93" cy="46" r="40"/><circle cx="140" cy="62" r="33"/>' +
       '<rect x="24" y="60" width="150" height="36" rx="18"/></svg>';
   }
-  function cloudLayer(id, period, list) {
-    var el = document.getElementById(id), h = '';
-    for (var k = 0; k * period < 1080 + period; k++)
+  // pad = lebar tambahan per sisi (kelipatan 1080) untuk layar yang lebih lebar dari 9:16
+  function cloudLayer(id, period, list, pad) {
+    var el = document.getElementById(id), h = '', span = 1080 + pad * 2;
+    for (var k = 0; k * period < span + period; k++)
       list.forEach(function (c) { h += cloud(c[0] + k * period, c[1], c[2]); });
-    el.style.width = (1080 + period * 2) + 'px';
+    el.style.left = -pad + 'px';
+    el.style.width = (span + period * 2) + 'px';
     el.innerHTML = h;
   }
-  cloudLayer('cloudsFar', 540, [[40, 96, 150], [320, 1000, 130], [250, 548, 96]]);
-  cloudLayer('cloudsNear', 1080, [[120, 30, 250], [430, 1318, 280], [760, 120, 170]]);
 
   // ---- partikel naik (acak tapi tetap/seeded) ----
   var seed = 7;
@@ -260,8 +276,9 @@ svg{display:block;overflow:visible}
   var kinds = ['star', 'circle', 'tri', 'heart'], fills = [C.blueDeep, C.green, C.red, C.pink], ph = '';
   for (var i = 0; i < 16; i++) {
     var k = i % 4, size = 22 + Math.round(rnd() * 26), x = 60 + Math.round(rnd() * 960);
+    var spread = ((x - 540) / 540).toFixed(3);
     var dur = [15, 30, 15, 10][Math.floor(rnd() * 4)], wob = [2.5, 3, 5][Math.floor(rnd() * 3)];
-    ph += '<div class="particle" style="left:' + x + 'px;animation-duration:' + dur + 's;animation-delay:-' + (rnd() * dur).toFixed(2) + 's">' +
+    ph += '<div class="particle" style="left:calc(' + x + 'px + var(--mx)*' + spread + ');animation-duration:' + dur + 's;animation-delay:-' + (rnd() * dur).toFixed(2) + 's">' +
       '<i style="width:' + size + 'px;height:' + size + 'px;margin:-' + (size / 2) + 'px;animation-duration:' + wob + 's;animation-delay:-' + (rnd() * wob).toFixed(2) + 's">' +
       shapeSVG(kinds[k], fills[k], 14) + '</i></div>';
   }
@@ -269,15 +286,19 @@ svg{display:block;overflow:visible}
 
   // ---- kelompok produk ----
   var products = [
-    { id:'purpose',  name:'Purpose Prestige', word:'optimis', shape:'star',   color:C.blue,  fill:C.blueDeep, side:'left',  x:206, y:738 },
-    { id:'peaceful', name:'Peaceful Calm',    word:'tenang',  shape:'circle', color:C.green, fill:C.green,    side:'right', x:874, y:738 },
-    { id:'rebel',    name:'Rebel Brave',      word:'berani',  shape:'tri',    color:C.red,   fill:C.red,      side:'left',  x:206, y:1204 },
-    { id:'sweet',    name:'Sweet Shy',        word:'manis',   shape:'heart',  color:C.pink,  fill:C.pink,     side:'right', x:874, y:1204 }
+    { id:'purpose',  name:'Purpose Prestige', word:'optimis', shape:'star',   color:C.blue,  fill:C.blueDeep, side:'left',  x:206, y:738,  lift:.458 },
+    { id:'peaceful', name:'Peaceful Calm',    word:'tenang',  shape:'circle', color:C.green, fill:C.green,    side:'right', x:874, y:738,  lift:.458 },
+    { id:'rebel',    name:'Rebel Brave',      word:'berani',  shape:'tri',    color:C.red,   fill:C.red,      side:'left',  x:206, y:1204, lift:.753 },
+    { id:'sweet',    name:'Sweet Shy',        word:'manis',   shape:'heart',  color:C.pink,  fill:C.pink,     side:'right', x:874, y:1204, lift:.753 }
   ];
+  // lift = seberapa jauh baris ikut turun saat layar lebih jangkung dari 9:16 (0 = diam, 1 = ikut tepi bawah)
   var ch = '';
   products.forEach(function (p, i) {
     var d = (i * 7.5 - 30) + 's';      // giliran sorotan: 7,5 detik per varian
-    ch += '<div class="cluster c-' + p.id + ' ' + p.side + '" style="left:' + p.x + 'px;top:' + p.y + 'px;--c:' + p.color + '">' +
+    var dir = p.side === 'left' ? 1 : -1;   // membesar -> geser ke tengah, layar melebar -> geser ke tepi
+    var left = 'calc(' + p.x + 'px + ' + dir + '*((var(--cs) - 1)*200px - var(--mx)*.4))';
+    var top = 'calc(' + p.y + 'px + var(--ex)*' + p.lift + ')';
+    ch += '<div class="cluster c-' + p.id + ' ' + p.side + '" style="left:' + left + ';top:' + top + ';--c:' + p.color + '">' +
       '<div class="bob" style="animation-delay:-' + (i * 1.5) + 's">' +
       '<div class="spot" style="animation-delay:' + d + '">' +
         '<div class="ringwrap" style="animation-delay:' + d + '"><div class="ring"></div><div class="ring r2"></div></div>' +
@@ -299,34 +320,65 @@ svg{display:block;overflow:visible}
   document.getElementById('track').innerHTML = '<span>' + unit + '</span><span>' + unit + '</span>';
 
   // ---- ombak ----
-  function wave(cls, color, period, amp, top) {
-    var n = Math.ceil(1080 / period) + 2, d = 'M0 ' + amp;
+  function wave(cls, color, period, amp, top, pad) {
+    var n = Math.ceil((1080 + pad * 2) / period) + 2, d = 'M0 ' + amp;
     for (var j = 0; j < n; j++) d += ' q ' + (period / 4) + ' ' + (-amp) + ' ' + (period / 2) + ' 0 t ' + (period / 2) + ' 0';
     var w = n * period, h = 1920 - top + 10;
     d += ' V ' + h + ' H 0 Z';
-    return '<svg class="wave ' + cls + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><path fill="' + color + '" d="' + d + '"/></svg>';
+    return '<svg class="wave ' + cls + '" style="left:' + -pad + 'px" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><path fill="' + color + '" d="' + d + '"/></svg>';
   }
-  document.getElementById('waves').innerHTML =
-    wave('w1', C.pink, 540, 34, 1548) + wave('w2', C.red, 360, 30, 1622) +
-    wave('w3', C.green, 540, 30, 1702) + wave('w4', '#0B57A8', 360, 26, 1786);
+
+  // ---- lapisan selebar layar (awan + ombak), dibuat ulang hanya kalau lebar tambahannya berubah ----
+  function buildWide(pad) {
+    cloudLayer('cloudsFar', 540, [[40, 96, 150], [320, 1000, 130], [250, 548, 96]], pad);
+    cloudLayer('cloudsNear', 1080, [[120, 30, 250], [430, 1318, 280], [760, 120, 170]], pad);
+    document.getElementById('waves').innerHTML =
+      wave('w1', C.pink, 540, 34, 1548, pad) + wave('w2', C.red, 360, 30, 1622, pad) +
+      wave('w3', C.green, 540, 30, 1702, pad) + wave('w4', '#0B57A8', 360, 26, 1786, pad);
+  }
 
   // ---- kilau ----
   var sp = [[232, 262, 44, 3, 0], [846, 236, 34, 5, 1.2], [812, 392, 26, 3, 1.7], [268, 408, 24, 6, 2.5],
             [540, 640, 30, 5, 3.1], [64, 560, 28, 6, 0.8], [1016, 590, 30, 3, 2.2], [420, 1010, 26, 6, 4.4],
             [668, 1130, 34, 5, 0.4], [540, 1390, 28, 3, 1.1], [96, 1010, 24, 5, 3.6], [990, 1040, 26, 6, 5.2]], sh = '';
   sp.forEach(function (s) {
-    sh += '<div class="sparkle" style="left:' + s[0] + 'px;top:' + s[1] + 'px">' +
+    sh += '<div class="sparkle" style="left:calc(' + s[0] + 'px + var(--mx)*' + ((s[0] - 540) / 540).toFixed(3) + ');top:calc(' + s[1] + 'px*var(--hs))">' +
       SPARK.replace('<svg ', '<svg style="width:' + s[2] + 'px;height:' + s[2] + 'px;margin:-' + (s[2] / 2) + 'px;left:0;top:0;animation-duration:' + s[3] + 's;animation-delay:-' + s[4] + 's" ') + '</div>';
   });
   document.getElementById('sparkles').innerHTML = sh;
 
-  // ---- skala ke ukuran layar ----
-  var stage = document.getElementById('stage'), cover = /fit=cover/.test(location.search);
+  // ---- skala + tata letak responsif ----
+  // Dasar desain 1080 x 1920 (9:16). Di layar tegak, panggung dibuat sebentuk dengan layar:
+  //   lebih jangkung dari 9:16 (kebanyakan HP) -> panggung ditinggikan, isi diberi jarak & sedikit dibesarkan;
+  //   lebih lebar dari 9:16 (HP lama, tablet)   -> panggung dilebarkan, isi tetap di tengah.
+  // Di luar rentang itu (mis. layar komputer) panggung 9:16 ditampilkan utuh di tengah seperti semula.
+  var stage = document.getElementById('stage'), view = document.getElementById('view');
+  var mode = (/[?&]fit=(\w+)/.exec(location.search) || [])[1];   // contain | cover | (kosong = otomatis)
+  var BW = 1080, BH = 1920, MIN_A = 0.4, MAX_A = 0.75, GROW = 640, builtPad = -1;
   function fit() {
-    var sx = innerWidth / 1080, sy = innerHeight / 1920, s = cover ? Math.max(sx, sy) : Math.min(sx, sy);
-    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    var vw = view.clientWidth, vh = view.clientHeight;   // ukuran bingkai, bukan innerWidth (bisa melar di HP)
+    if (!vw || !vh) return;
+    var a = vw / vh, W = BW, H = BH;
+    if (!mode) {
+      if (a < BW / BH) H = BW / Math.max(a, MIN_A);
+      else if (a <= MAX_A) W = BH * a;
+    }
+    var s = mode === 'cover' ? Math.max(vw / W, vh / H) : Math.min(vw / W, vh / H);
+    var ex = H - BH, mx = (W - BW) / 2, t = Math.min(ex, GROW) / GROW, st = stage.style;
+    st.width = W.toFixed(3) + 'px';
+    st.height = H.toFixed(3) + 'px';
+    st.setProperty('--hs', (H / BH).toFixed(5));
+    st.setProperty('--ex', ex.toFixed(3) + 'px');
+    st.setProperty('--mx', mx.toFixed(3) + 'px');
+    st.setProperty('--cs', (1 + 0.14 * t).toFixed(4));
+    st.setProperty('--bs', (1 + 0.16 * t).toFixed(4));
+    st.transform = 'translate(' + ((vw - W * s) / 2).toFixed(3) + 'px,' + ((vh - H * s) / 2).toFixed(3) + 'px) scale(' + s + ')';
+    var pad = Math.ceil(mx / 1080) * 1080;
+    if (pad !== builtPad) { builtPad = pad; buildWide(pad); }
   }
-  addEventListener('resize', fit); fit();
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', fit);
+  fit();
 })();
 </script>
 </body>
