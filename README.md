@@ -9,8 +9,29 @@ Proyek ini adalah hasil belajar membuat background live stream dengan bantuan [C
 </p>
 
 <p align="center">
+  <a href="https://ramadhan42.github.io/Live-Stream-Belajar/"><b>🔴 Lihat Live Preview</b></a>
+  &nbsp;·&nbsp;
   <a href="evomi-live-background.mp4">▶️ Lihat versi video (MP4)</a>
 </p>
+
+## 🔴 Live preview
+
+Ingin melihat animasinya langsung tanpa mengunduh apa pun? Buka tautan ini di browser:
+
+**👉 https://ramadhan42.github.io/Live-Stream-Belajar/**
+
+| Tautan | Tampilan |
+| --- | --- |
+| [ramadhan42.github.io/Live-Stream-Belajar/](https://ramadhan42.github.io/Live-Stream-Belajar/) | Seluruh panggung terlihat (contain) |
+| [ramadhan42.github.io/Live-Stream-Belajar/?fit=cover](https://ramadhan42.github.io/Live-Stream-Belajar/?fit=cover) | Memenuhi layar (cover) |
+
+Tips:
+
+- Di **HP**, buka tautannya dengan posisi layar tegak (portrait) supaya tampil penuh.
+- Di **komputer**, animasi tampil di tengah layar dengan rasio 9:16.
+- Tautan ini juga bisa langsung dipakai sebagai **URL Browser Source** di OBS / TikTok Live Studio (ukuran 1080 × 1920), tanpa perlu mengunduh file.
+
+Live preview disajikan lewat [GitHub Pages](https://pages.github.com/) dari branch `gh-pages`.
 
 ## ✨ Fitur
 
@@ -64,6 +85,7 @@ Kalau aplikasi live kamu tidak mendukung Browser Source, pakai `evomi-live-backg
 
 ```
 .
+├── index.html                   # Halaman depan live preview (langsung membuka file utama)
 ├── evomi-live-background.html   # Background animasi (file utama)
 ├── evomi-live-background.mp4    # Versi video
 ├── evomi-live-background.png    # Gambar preview
