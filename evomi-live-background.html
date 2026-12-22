@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evomi — Live Background (9:16)</title>
+<!--
+  EVOMI LIVE BACKGROUND — TikTok Live / Shopee Live (portrait 1080 x 1920)
+  - Semua animasi berulang mulus tiap 30 detik (seamless loop).
+  - Pakai sebagai Browser Source di OBS / TikTok Live Studio: ukuran 1080 x 1920.
+  - Tambah ?fit=cover di akhir URL kalau ingin memenuhi layar (dipotong), default: contain.
+  - Folder "assets" harus tetap berada di sebelah file ini.
+-->
+<style>
+@font-face{font-family:"Evomi Heavy";src:url("assets/fonts/8-Heavy.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Parkinsans";font-weight:500;src:url("assets/fonts/Parkinsans-Medium.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Parkinsans";font-weight:600;src:url("assets/fonts/Parkinsans-SemiBold.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Parkinsans";font-weight:700;src:url("assets/fonts/Parkinsans-Bold.ttf") format("truetype");font-display:block}
+
+:root{
+  --blue:#0A6FC6; --blue-deep:#064A94; --navy:#07305F;
+  --green:#58A84A; --red:#E1372F; --pink:#E66DAA;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0863B8}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  transform-origin:center center;
+  background:linear-gradient(180deg,#0556AC 0%,#0A6FC6 26%,#2B93E4 60%,#86CDF8 100%);
+  font-family:"Parkinsans",system-ui,sans-serif;color:#fff;
+}
+#stage *{position:absolute}
+svg{display:block;overflow:visible}
+
+/* ---------- langit: sinar, bentuk besar, cahaya tengah ---------- */
+.rays{
+  left:540px;top:900px;width:2700px;height:2700px;margin:-1350px 0 0 -1350px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.075) 0 15deg,rgba(255,255,255,0) 15deg 30deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
+          mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 28%,transparent 60%);
+  animation:spin30 30s linear infinite;
+}
+@keyframes spin30{to{transform:rotate(30deg)}}
+.glow{left:540px;top:900px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.30) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 66%);
+  animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(.94);opacity:.8}to{transform:scale(1.06);opacity:1}}
+
+.bgshape{opacity:.085}
+.bgshape svg{width:100%;height:100%}
+.bg-heart{left:-170px;top:-90px;width:560px;height:560px;animation:sway 7.5s ease-in-out infinite alternate}
+.bg-star{left:690px;top:300px;width:600px;height:600px;animation:spin45 30s linear infinite}
+.bg-circle{left:-250px;top:930px;width:560px;height:560px;animation:pulse 5s ease-in-out infinite alternate}
+.bg-tri{left:640px;top:1120px;width:640px;height:640px;animation:spin120 30s linear infinite}
+@keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(-8deg)}}
+@keyframes spin45{to{transform:rotate(45deg)}}
+@keyframes spin120{to{transform:rotate(120deg)}}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+
+/* ---------- awan ---------- */
+.clouds{left:0;top:0;height:1920px;will-change:transform}
+.clouds .cloud{fill:#fff}
+.clouds.far{opacity:.34;animation:driftFar 30s linear infinite}
+.clouds.near{opacity:.9;animation:driftNear 30s linear infinite}
+@keyframes driftFar{from{transform:translateX(-540px)}to{transform:translateX(0)}}
+@keyframes driftNear{from{transform:translateX(-1080px)}to{transform:translateX(0)}}
+
+/* ---------- partikel naik ---------- */
+.particle{left:0;top:1560px;width:0;height:0;animation:rise linear infinite}
+.particle i{display:block;animation:wobble ease-in-out infinite alternate}
+.particle svg{width:100%;height:100%}
+@keyframes rise{
+  0%{transform:translateY(0);opacity:0}
+  8%{opacity:.95}
+  70%{opacity:.95}
+  100%{transform:translateY(-990px);opacity:0}
+}
+@keyframes wobble{from{transform:translateX(-26px) rotate(-22deg)}to{transform:translateX(26px) rotate(22deg)}}
+
+/* ---------- logo ---------- */
+.brand{left:290px;top:226px;width:500px;height:169px;animation:floaty 3s ease-in-out infinite alternate}
+.brand .word{left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 8px 0 rgba(4,60,128,.42))}
+.brand .star{left:89.446%;top:-.4%;width:10.537%;aspect-ratio:1;filter:drop-shadow(0 6px 0 rgba(4,60,128,.42));
+  animation:spin360 15s linear infinite}
+@keyframes floaty{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+.tagline{left:0;top:425px;width:1080px;text-align:center;font-weight:600;font-size:40px;letter-spacing:.2px;
+  text-shadow:0 4px 0 rgba(4,60,128,.35)}
+
+/* ---------- kilau ---------- */
+.sparkle{width:0;height:0}
+.sparkle svg{left:-50%;top:-50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(90deg)}}
+
+/* ---------- kelompok produk ---------- */
+.cluster{width:0;height:0}
+.bob{width:0;height:0;animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-11px)}to{transform:translateY(11px)}}
+.spot{width:0;height:0;animation:spot 30s ease-in-out infinite}
+@keyframes spot{
+  0%{transform:scale(1)} 1.3%{transform:scale(1.15)} 2.2%{transform:scale(1.11)}
+  22.8%{transform:scale(1.11)} 25%{transform:scale(1)} 100%{transform:scale(1)}
+}
+.ringwrap{left:-140px;top:-140px;width:280px;height:280px;animation:ringOn 30s linear infinite}
+@keyframes ringOn{0%{opacity:0}1%{opacity:1}23%{opacity:1}25%{opacity:0}100%{opacity:0}}
+.ring{inset:0;border-radius:50%;border:8px solid #fff;animation:ring 2.5s ease-out infinite}
+.ring.r2{animation-delay:-1.25s}
+@keyframes ring{from{transform:scale(.8);opacity:.75}to{transform:scale(1.5);opacity:0}}
+
+.shape{left:-140px;top:-140px;width:280px;height:280px;filter:drop-shadow(0 12px 0 rgba(4,50,110,.28))}
+.shape svg{width:100%;height:100%}
+.c-purpose .shape svg{animation:spin45 7.5s linear infinite}
+.c-peaceful .shape svg{animation:pulse 2.5s ease-in-out infinite alternate}
+.c-rebel .shape{transform:scale(1.14)}
+.c-rebel .shape svg{animation:spin120 10s linear infinite}
+.c-sweet .shape svg{animation:beat 1.5s ease-in-out infinite alternate}
+@keyframes beat{from{transform:scale(.95)}to{transform:scale(1.07)}}
+
+.bottle{left:-83px;top:-150px;width:166px;height:256px;transform-origin:50% 85%;
+  filter:drop-shadow(0 16px 12px rgba(3,30,75,.38));animation:tilt 2.5s ease-in-out infinite alternate}
+@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+.mascot-hop{width:0;height:0;top:112px;animation:hop 30s linear infinite}
+.left .mascot-hop{left:-124px}
+.right .mascot-hop{left:124px}
+@keyframes hop{
+  0%{transform:translateY(0)} 1.4%{transform:translateY(-50px)} 2.8%{transform:translateY(0)}
+  3.9%{transform:translateY(-30px)} 5%{transform:translateY(0)} 5.8%{transform:translateY(-12px)} 6.6%{transform:translateY(0)}
+  13%{transform:translateY(0)} 14.2%{transform:translateY(-36px)} 15.4%{transform:translateY(0)}
+  16.4%{transform:translateY(-16px)} 17.4%{transform:translateY(0)} 100%{transform:translateY(0)}
+}
+.mascot{left:-58px;top:-58px;width:116px;height:116px;object-fit:contain;transform-origin:50% 90%;
+  filter:drop-shadow(0 8px 6px rgba(3,30,75,.3));animation:wiggle 1.5s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+
+.pill{top:152px;height:46px;padding:0 22px;border-radius:23px;white-space:nowrap;
+  font-family:"Evomi Heavy","Parkinsans",sans-serif;font-size:21px;line-height:48px;
+  background:#fff;color:var(--c);box-shadow:0 7px 0 rgba(4,50,110,.28);
+  animation:pillOn 30s linear infinite}
+.left .pill{left:-84px}
+.right .pill{right:-84px}
+@keyframes pillOn{
+  0%{background:#fff;color:var(--c)} 1.2%{background:var(--c);color:#fff}
+  23%{background:var(--c);color:#fff} 25%{background:#fff;color:var(--c)} 100%{background:#fff;color:var(--c)}
+}
+
+.bubble{top:-214px;height:52px;padding:0 22px;border-radius:26px;white-space:nowrap;
+  font-weight:700;font-size:23px;line-height:52px;background:#fff;color:var(--navy);
+  box-shadow:0 8px 0 rgba(4,50,110,.28);animation:bubble 30s ease-in-out infinite}
+.bubble b{position:static!important;color:var(--c)}
+.bubble::after{content:"";position:absolute;bottom:-9px;width:22px;height:22px;background:#fff;border-radius:4px;transform:rotate(45deg)}
+.left .bubble{left:-116px;transform-origin:25% 120%}
+.left .bubble::after{left:104px}
+.right .bubble{right:-116px;transform-origin:75% 120%}
+.right .bubble::after{right:104px}
+@keyframes bubble{
+  0%{transform:scale(0) rotate(-10deg);opacity:0} 1.5%{transform:scale(1.12) rotate(2deg);opacity:1}
+  2.4%{transform:scale(1) rotate(0);opacity:1} 23%{transform:scale(1) rotate(0);opacity:1}
+  24.6%{transform:scale(0) rotate(8deg);opacity:0} 100%{transform:scale(0) rotate(8deg);opacity:0}
+}
+
+/* ---------- pita berjalan ---------- */
+.ribbon{left:-60px;top:1462px;width:1200px;height:68px;background:var(--blue-deep);transform:rotate(-3deg);
+  box-shadow:0 10px 0 rgba(4,40,95,.25);overflow:hidden;
+  border-top:4px solid rgba(255,255,255,.9);border-bottom:4px solid rgba(255,255,255,.9)}
+.track{left:0;top:0;height:60px;display:flex;align-items:center;white-space:nowrap;will-change:transform;
+  animation:marquee 30s linear infinite}
+.track>span{position:static!important;display:inline-flex;align-items:center}
+.track b{position:static!important;font-family:"Evomi Heavy","Parkinsans",sans-serif;font-weight:400;font-size:29px;letter-spacing:.5px}
+.track svg{position:static!important;width:34px;height:34px;margin:0 28px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- ombak warna ---------- */
+.wave{left:0;will-change:transform}
+.w1{top:1548px;animation:waveL540 30s linear infinite}
+.w2{top:1622px;animation:waveR360 15s linear infinite}
+.w3{top:1702px;animation:waveL540 15s linear infinite}
+.w4{top:1786px;animation:waveR360 10s linear infinite}
+@keyframes waveL540{from{transform:translateX(0)}to{transform:translateX(-540px)}}
+@keyframes waveR360{from{transform:translateX(-360px)}to{transform:translateX(0)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="rays"></div>
+  <div class="bgshape bg-heart" data-shape="heart"></div>
+  <div class="bgshape bg-star" data-shape="star"></div>
+  <div class="bgshape bg-circle" data-shape="circle"></div>
+  <div class="bgshape bg-tri" data-shape="tri"></div>
+  <div class="clouds far" id="cloudsFar"></div>
+  <div class="glow"></div>
+  <div id="particles"></div>
+  <div class="clouds near" id="cloudsNear"></div>
+
+  <div class="ribbon"><div class="track" id="track"></div></div>
+  <div id="waves"></div>
+
+  <div id="clusters"></div>
+
+  <div class="brand">
+    <img class="word" src="assets/logo-wordmark.png" alt="evomi">
+    <img class="star" src="assets/logo-star.png" alt="">
+  </div>
+  <div class="tagline">Every Version of Me</div>
+
+  <div id="sparkles"></div>
+</div>
+
+<script>
+(function () {
+  var C = { blue:'#0A6FC6', blueDeep:'#0B57A8', green:'#58A84A', red:'#E1372F', pink:'#E66DAA' };
+
+  // ---- bentuk maskot: bintang, lingkaran, segitiga, hati (viewBox 0 0 100 100) ----
+  function starPts(n, R, r) {
+    var p = [];
+    for (var i = 0; i < n * 2; i++) {
+      var a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R;
+      p.push((50 + q * Math.cos(a)).toFixed(2) + ',' + (50 + q * Math.sin(a)).toFixed(2));
+    }
+    return p.join(' ');
+  }
+  var SHAPE = {
+    star: '<polygon points="' + starPts(8, 43, 33) + '"/>',
+    circle: '<circle cx="50" cy="50" r="41"/>',
+    tri: '<polygon points="50,6 88.1,72 11.9,72"/>',
+    heart: '<path d="M50 85 C22 65 9 50 9 34 C9 21 19 12 30 12 C39 12 46 17 50 25 C54 17 61 12 70 12 C81 12 91 21 91 34 C91 50 78 65 50 85Z"/>'
+  };
+  function shapeSVG(kind, fill, outline) {
+    var s = SHAPE[kind];
+    return '<svg viewBox="0 0 100 100"><g stroke-linejoin="round" stroke-linecap="round">' +
+      (outline ? '<g fill="#fff" stroke="#fff" stroke-width="' + outline + '">' + s + '</g>' : '') +
+      '<g fill="' + fill + '" stroke="' + fill + '" stroke-width="5">' + s + '</g></g></svg>';
+  }
+  var SPARK = '<svg viewBox="0 0 100 100"><path fill="#fff" d="M50 0 C54 30 70 46 100 50 C70 54 54 70 50 100 C46 70 30 54 0 50 C30 46 46 30 50 0Z"/></svg>';
+
+  // ---- bentuk besar di latar ----
+  document.querySelectorAll('.bgshape').forEach(function (el) {
+    el.innerHTML = shapeSVG(el.dataset.shape, '#fff', 0);
+  });
+
+  // ---- awan ----
+  function cloud(x, y, w) {
+    return '<svg class="cloud" viewBox="0 0 200 100" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + (w / 2) + 'px">' +
+      '<circle cx="52" cy="66" r="30"/><circle cx="93" cy="46" r="40"/><circle cx="140" cy="62" r="33"/>' +
+      '<rect x="24" y="60" width="150" height="36" rx="18"/></svg>';
+  }
+  function cloudLayer(id, period, list) {
+    var el = document.getElementById(id), h = '';
+    for (var k = 0; k * period < 1080 + period; k++)
+      list.forEach(function (c) { h += cloud(c[0] + k * period, c[1], c[2]); });
+    el.style.width = (1080 + period * 2) + 'px';
+    el.innerHTML = h;
+  }
+  cloudLayer('cloudsFar', 540, [[40, 96, 150], [320, 1000, 130], [250, 548, 96]]);
+  cloudLayer('cloudsNear', 1080, [[120, 30, 250], [430, 1318, 280], [760, 120, 170]]);
+
+  // ---- partikel naik (acak tapi tetap/seeded) ----
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var kinds = ['star', 'circle', 'tri', 'heart'], fills = [C.blueDeep, C.green, C.red, C.pink], ph = '';
+  for (var i = 0; i < 16; i++) {
+    var k = i % 4, size = 22 + Math.round(rnd() * 26), x = 60 + Math.round(rnd() * 960);
+    var dur = [15, 30, 15, 10][Math.floor(rnd() * 4)], wob = [2.5, 3, 5][Math.floor(rnd() * 3)];
+    ph += '<div class="particle" style="left:' + x + 'px;animation-duration:' + dur + 's;animation-delay:-' + (rnd() * dur).toFixed(2) + 's">' +
+      '<i style="width:' + size + 'px;height:' + size + 'px;margin:-' + (size / 2) + 'px;animation-duration:' + wob + 's;animation-delay:-' + (rnd() * wob).toFixed(2) + 's">' +
+      shapeSVG(kinds[k], fills[k], 14) + '</i></div>';
+  }
+  document.getElementById('particles').innerHTML = ph;
+
+  // ---- kelompok produk ----
+  var products = [
+    { id:'purpose',  name:'Purpose Prestige', word:'optimis', shape:'star',   color:C.blue,  fill:C.blueDeep, side:'left',  x:206, y:738 },
+    { id:'peaceful', name:'Peaceful Calm',    word:'tenang',  shape:'circle', color:C.green, fill:C.green,    side:'right', x:874, y:738 },
+    { id:'rebel',    name:'Rebel Brave',      word:'berani',  shape:'tri',    color:C.red,   fill:C.red,      side:'left',  x:206, y:1204 },
+    { id:'sweet',    name:'Sweet Shy',        word:'manis',   shape:'heart',  color:C.pink,  fill:C.pink,     side:'right', x:874, y:1204 }
+  ];
+  var ch = '';
+  products.forEach(function (p, i) {
+    var d = (i * 7.5 - 30) + 's';      // giliran sorotan: 7,5 detik per varian
+    ch += '<div class="cluster c-' + p.id + ' ' + p.side + '" style="left:' + p.x + 'px;top:' + p.y + 'px;--c:' + p.color + '">' +
+      '<div class="bob" style="animation-delay:-' + (i * 1.5) + 's">' +
+      '<div class="spot" style="animation-delay:' + d + '">' +
+        '<div class="ringwrap" style="animation-delay:' + d + '"><div class="ring"></div><div class="ring r2"></div></div>' +
+        '<div class="shape">' + shapeSVG(p.shape, p.fill, 13) + '</div>' +
+        '<img class="bottle" src="assets/bottle-' + p.id + '.png" alt="' + p.name + '" style="animation-delay:-' + (i * 0.9) + 's">' +
+        '<div class="pill" style="animation-delay:' + d + '">' + p.name + '</div>' +
+        '<div class="mascot-hop" style="animation-delay:' + d + '"><img class="mascot" src="assets/mascot-' + p.id + '.png" alt="" style="animation-delay:-' + (i * 0.6) + 's"></div>' +
+        '<div class="bubble" style="animation-delay:' + d + '">Buat kamu yang <b>' + p.word + '</b></div>' +
+      '</div></div></div>';
+  });
+  document.getElementById('clusters').innerHTML = ch;
+
+  // ---- pita berjalan ----
+  var unit = '';
+  [['star', '#3FA4EE', 'Purpose Prestige'], ['circle', C.green, 'Peaceful Calm'], ['tri', C.red, 'Rebel Brave'],
+   ['heart', C.pink, 'Sweet Shy'], ['star', '#fff', 'Every Version of Me'], ['star', '#fff', 'A Collection of Scents for Every Personality']].forEach(function (u) {
+    unit += shapeSVG(u[0], u[1], u[1] === '#fff' ? 0 : 14) + '<b>' + u[2] + '</b>';
+  });
+  document.getElementById('track').innerHTML = '<span>' + unit + '</span><span>' + unit + '</span>';
+
+  // ---- ombak ----
+  function wave(cls, color, period, amp, top) {
+    var n = Math.ceil(1080 / period) + 2, d = 'M0 ' + amp;
+    for (var j = 0; j < n; j++) d += ' q ' + (period / 4) + ' ' + (-amp) + ' ' + (period / 2) + ' 0 t ' + (period / 2) + ' 0';
+    var w = n * period, h = 1920 - top + 10;
+    d += ' V ' + h + ' H 0 Z';
+    return '<svg class="wave ' + cls + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><path fill="' + color + '" d="' + d + '"/></svg>';
+  }
+  document.getElementById('waves').innerHTML =
+    wave('w1', C.pink, 540, 34, 1548) + wave('w2', C.red, 360, 30, 1622) +
+    wave('w3', C.green, 540, 30, 1702) + wave('w4', '#0B57A8', 360, 26, 1786);
+
+  // ---- kilau ----
+  var sp = [[232, 262, 44, 3, 0], [846, 236, 34, 5, 1.2], [812, 392, 26, 3, 1.7], [268, 408, 24, 6, 2.5],
+            [540, 640, 30, 5, 3.1], [64, 560, 28, 6, 0.8], [1016, 590, 30, 3, 2.2], [420, 1010, 26, 6, 4.4],
+            [668, 1130, 34, 5, 0.4], [540, 1390, 28, 3, 1.1], [96, 1010, 24, 5, 3.6], [990, 1040, 26, 6, 5.2]], sh = '';
+  sp.forEach(function (s) {
+    sh += '<div class="sparkle" style="left:' + s[0] + 'px;top:' + s[1] + 'px">' +
+      SPARK.replace('<svg ', '<svg style="width:' + s[2] + 'px;height:' + s[2] + 'px;margin:-' + (s[2] / 2) + 'px;left:0;top:0;animation-duration:' + s[3] + 's;animation-delay:-' + s[4] + 's" ') + '</div>';
+  });
+  document.getElementById('sparkles').innerHTML = sh;
+
+  // ---- skala ke ukuran layar ----
+  var stage = document.getElementById('stage'), cover = /fit=cover/.test(location.search);
+  function fit() {
+    var sx = innerWidth / 1080, sy = innerHeight / 1920, s = cover ? Math.max(sx, sy) : Math.min(sx, sy);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>
